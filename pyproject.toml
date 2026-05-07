@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vanna-volga-fx"
+version = "0.1.0"
+description = "Production-grade Vanna-Volga FX options pricer — vol smile calibration, exotic pricing (barrier, digital, double-barrier), arbitrage checks"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Abdelmalek Rhayoute"}]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov", "ruff", "matplotlib>=3.7", "jupyter"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vv_fx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
